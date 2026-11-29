@@ -1,8 +1,10 @@
 # pyanova-ble
 
-Async Python library for the original Bluetooth Anova Precision Cooker (the
-model before Wi-Fi, which Anova no longer supports). Used by the Home
-Assistant `anova_ble` integration.
+Async Python library for the discontinued Anova Precision Cooker, over
+Bluetooth LE. It works with the original Bluetooth model and with the
+discontinued Wi-Fi model, which also speaks Bluetooth LE (this was never
+advertised on the device). Used by the Home Assistant `anova_ble`
+integration.
 
 ```python
 from bleak import BleakScanner
@@ -25,7 +27,7 @@ connected, so call `async_disconnect()` when done to let other clients in.
 
 ## Protocol
 
-Checked against a cooker with firmware 2.7.6.
+Checked against a Wi-Fi model with firmware 2.7.6.
 
 - The cooker advertises the name `Anova` and service
   `0000ffe0-0000-1000-8000-00805f9b34fb`.
@@ -53,6 +55,23 @@ Checked against a cooker with firmware 2.7.6.
 | `clear alarm` | `clear alarm` | |
 | `version` | `ver 2.7.6` | |
 | `get id card` | `anova f56-0123456789a` | Unique per cooker. |
+
+### Wi-Fi model
+
+The Wi-Fi model is configured over Bluetooth with these commands, according
+to [dfrankland/sous-vide](https://github.com/dfrankland/sous-vide/blob/master/docs/ble.md).
+This library does not use them and they were not tried:
+
+| Command | Purpose |
+| --- | --- |
+| `wifi para 2 <ssid> <password> WPA2PSK AES` | Join a Wi-Fi network |
+| `server para <host> <port>` | Cloud server, `pc.anovaculinary.com` `8080` by default |
+| `set number <secret>` | Cloud secret key, 10 lowercase letters or digits |
+| `smartlink start` | Start the app's Wi-Fi pairing mode |
+
+There is no known command to turn Wi-Fi off, and none to read the Wi-Fi
+settings: `read wifi`, `wifi status`, `read server`, `read number` and
+`read name` get no reply.
 
 ## Development
 
