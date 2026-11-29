@@ -19,6 +19,9 @@ class AnovaStatus(StrEnum):
     # Alarms; the cooker is not heating while one is shown.
     LOW_WATER = "low water"
     POWER_LOSS = "power loss"
+    # Listed by the Anova app but not seen on hardware yet.
+    HEATER_ERROR = "heater error"
+    USER_CHANGE_PARAMETER = "user change parameter"
 
 
 @dataclass(frozen=True, slots=True)

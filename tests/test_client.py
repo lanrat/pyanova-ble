@@ -55,7 +55,13 @@ async def test_get_state(cooker: FakeCooker, anova: AnovaBLE) -> None:
     [
         pytest.param("low water", AnovaStatus.LOW_WATER, id="low_water"),
         pytest.param("power loss", AnovaStatus.POWER_LOSS, id="power_loss"),
-        pytest.param("heater error", None, id="unknown"),
+        pytest.param("heater error", AnovaStatus.HEATER_ERROR, id="heater_error"),
+        pytest.param(
+            "user change parameter",
+            AnovaStatus.USER_CHANGE_PARAMETER,
+            id="user_change_parameter",
+        ),
+        pytest.param("overheated", None, id="unknown"),
     ],
 )
 async def test_alarm_status(

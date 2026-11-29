@@ -43,7 +43,7 @@ Checked against a Wi-Fi model with firmware 2.7.6.
 
 | Command | Reply | Notes |
 | --- | --- | --- |
-| `status` | `running`, `stopped`, `low water`, `power loss` | Alarms stay until cleared or fixed. |
+| `status` | `running`, `stopped`, `low water`, `power loss`, `heater error`, `user change parameter` | Alarms stay until cleared or fixed. The last two come from the Anova app and were not seen on hardware. |
 | `read unit` / `set unit c` | `c` or `f` | Changing the unit converts the target. |
 | `read set temp` / `set temp 56.5` | `56.5` | Range 0.0–99.5 °C or 32.0–211.8 °F. Out-of-range values are ignored and the reply is the old target. |
 | `read temp` | `55.9` | Water temperature. |
