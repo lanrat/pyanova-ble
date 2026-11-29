@@ -45,8 +45,8 @@ Checked against a cooker with firmware 2.7.6.
 | `read unit` / `set unit c` | `c` or `f` | Changing the unit converts the target. |
 | `read set temp` / `set temp 56.5` | `56.5` | Range 0.0–99.5 °C or 32.0–211.8 °F. Out-of-range values are ignored and the reply is the old target. |
 | `read temp` | `55.9` | Water temperature. |
-| `start` / `stop` | `start` / `stop` | `stop` also clears the timer. |
-| `set timer 90` | `90` | Minutes, 0–6000. Shown by `read timer` only once started. |
+| `start` / `stop` | `start` / `stop` | `start` also starts the last timer set; `stop` resets the time left. |
+| `set timer 90` | `90` | Minutes, 0–6000. Shown by `read timer` only once started. The cooker keeps it and runs it on every `start`; `set timer 0` turns that off. |
 | `start time` / `stop time` | `start time` / `stop time` | Start or pause the timer; only works while cooking (no reply otherwise). The cooker keeps cooking when the timer ends. |
 | `read timer` | `42 running` | Minutes left, `running` or `stopped`. |
 | `read cal` / `cal 0.5` | `0.5` / `cal 0.5` | Calibration offset, −9.9 to 9.9; kept when the unit changes. |

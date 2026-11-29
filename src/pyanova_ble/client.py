@@ -178,11 +178,11 @@ class AnovaBLE:
         return AnovaDeviceInfo(firmware_version=version, serial_number=serial)
 
     async def async_start(self) -> None:
-        """Start cooking."""
+        """Start cooking; this also starts the last timer set, if any."""
         await self._async_echo_command(CMD_START)
 
     async def async_stop(self) -> None:
-        """Stop cooking; this also clears the timer."""
+        """Stop cooking; this resets the time left on the timer."""
         await self._async_echo_command(CMD_STOP)
 
     async def async_set_target_temperature(
@@ -215,8 +215,9 @@ class AnovaBLE:
         """Start the timer, from ``minutes`` or where it was paused.
 
         The timer counts down while cooking and does not stop the cooker when
-        it reaches zero. Raises AnovaBLENotRunningError when not cooking, since
-        the cooker ignores the timer then.
+        it reaches zero. The cooker keeps the duration and starts it again
+        with every async_start(). Raises AnovaBLENotRunningError when not
+        cooking, since the cooker ignores the timer then.
         """
         set_minutes: int | None = None
         async with self._session():
