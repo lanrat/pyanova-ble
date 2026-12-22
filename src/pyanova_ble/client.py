@@ -48,6 +48,9 @@ CMD_START_TIMER = "start time"
 CMD_STOP_TIMER = "stop time"
 CMD_CLEAR_ALARM = "clear alarm"
 
+# Reply of the first Bluetooth model to a command it does not know.
+REPLY_INVALID_COMMAND = "Invalid Command"
+
 
 def _convert(
     value: float, from_unit: TemperatureUnit, to_unit: TemperatureUnit
@@ -87,6 +90,13 @@ def _parse_prefixed(reply: str, prefix: str) -> str:
     if not reply.startswith(prefix):
         raise AnovaBLEError(f"Unexpected reply, expected {prefix!r}: {reply!r}")
     return reply.removeprefix(prefix)
+
+
+def _parse_optional_prefixed(reply: str, prefix: str) -> str | None:
+    """Parse a prefixed reply; None when the cooker lacks the command."""
+    if reply == REPLY_INVALID_COMMAND:
+        return None
+    return _parse_prefixed(reply, prefix)
 
 
 def _parse_status(reply: str) -> AnovaStatus | None:
@@ -167,12 +177,15 @@ class AnovaBLE:
         )
 
     async def async_get_device_info(self) -> AnovaDeviceInfo:
-        """Read the firmware version and serial number."""
+        """Read the firmware version and serial number.
+
+        Either is None on cookers that do not know the command for it.
+        """
         async with self._session():
-            version = _parse_prefixed(
+            version = _parse_optional_prefixed(
                 await self._async_command(CMD_READ_VERSION), "ver "
             )
-            serial = _parse_prefixed(
+            serial = _parse_optional_prefixed(
                 await self._async_command(CMD_READ_ID_CARD), "anova "
             )
         return AnovaDeviceInfo(firmware_version=version, serial_number=serial)

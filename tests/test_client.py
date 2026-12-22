@@ -91,6 +91,18 @@ async def test_get_device_info(cooker: FakeCooker, anova: AnovaBLE) -> None:
     )
 
 
+async def test_get_device_info_unknown_command(
+    cooker: FakeCooker, anova: AnovaBLE
+) -> None:
+    """Test the first Bluetooth model, which rejects these commands."""
+    cooker.replies["version"] = "Invalid Command"
+    cooker.replies["get id card"] = "Invalid Command"
+    assert await anova.async_get_device_info() == AnovaDeviceInfo(
+        firmware_version=None, serial_number=None
+    )
+    assert anova.is_connected
+
+
 @pytest.mark.parametrize(
     ("method", "commands"),
     [

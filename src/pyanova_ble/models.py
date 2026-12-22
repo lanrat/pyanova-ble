@@ -48,5 +48,6 @@ class AnovaState:
 class AnovaDeviceInfo:
     """Details of the cooker that do not change."""
 
-    firmware_version: str
-    serial_number: str
+    # None when the cooker does not know the command, like the first model.
+    firmware_version: str | None
+    serial_number: str | None
