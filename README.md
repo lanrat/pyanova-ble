@@ -56,6 +56,9 @@ Checked against a Wi-Fi model with firmware 2.7.6.
 | `version` | `ver 2.7.6` | |
 | `get id card` | `anova f56-0123456789a` | Unique per cooker. |
 
+The first (Kickstarter) Bluetooth model answers `Invalid Command` to `version`
+and `get id card`.
+
 ### Wi-Fi model
 
 The Wi-Fi model is configured over Bluetooth with these commands, according
